@@ -131,11 +131,16 @@ def game_play():
     if count_num < 0:#ends the game if the user doesn't click the snowball in time
       game_is_going = False
     for event in pg.event.get():#code for the mouse clicks
+      if event.type == pg.QUIT:#quit by closing
+          pg.quit()
+          exit()
+      if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:#quit by pressing escape key
+          pg.quit()
+          exit()
       if event.type == pg.MOUSEMOTION:
-        mouse_x = pg.mouse.get_pos()[0]
-        mouse_y = pg.mouse.get_pos()[1]
+          mouse_x, mouse_y = pg.mouse.get_pos()
       if event.type == pg.MOUSEBUTTONDOWN:
-        left_clicked = pg.mouse.get_pressed()[0]
+          left_clicked = pg.mouse.get_pressed()[0]
     if round == 1:#this if statement makes this line only run the first time through so that it only spawns the 3 circles the first time
       draw_bg()
       drawcircl()
@@ -208,6 +213,12 @@ def game_play():
     restart_button_rect.centery = 190
     screen.blit(restart_button, restart_button_rect)
     for event in pg.event.get():#the code for the clicks
+      if event.type == pg.QUIT:#quit by closing
+        pg.quit()
+        exit()
+      if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:#quit by pressing escape key
+        pg.quit()
+        exit()
       if event.type == pg.MOUSEMOTION:
         mouse_x = pg.mouse.get_pos()[0]
         mouse_y = pg.mouse.get_pos()[1]
